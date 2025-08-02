@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Production
+build
+dist
+out
+.next
+.expo
+
+# Misc
+.turbo
+coverage
+.nyc_output
+
+# Version control
+.git
+
+# Generated files
+*.generated.*
+prisma/migrations 

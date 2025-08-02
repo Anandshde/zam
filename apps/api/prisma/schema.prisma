@@ -1,0 +1,117 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  reports   TrafficReport[]
+  votes     ReportVote[]
+}
+
+model TrafficReport {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  
+  lat         Float
+  lng         Float
+  type        ReportType
+  severity    Severity
+  description String   @db.Text
+  images      String[]
+  
+  verified    Boolean  @default(false)
+  upvotes     Int      @default(0)
+  downvotes   Int      @default(0)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  expiresAt   DateTime?
+  
+  votes       ReportVote[]
+  
+  @@index([lat, lng])
+  @@index([createdAt])
+  @@index([type, severity])
+}
+
+model ReportVote {
+  id        String      @id @default(cuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  reportId  String
+  report    TrafficReport @relation(fields: [reportId], references: [id])
+  type      VoteType
+  createdAt DateTime    @default(now())
+  
+  @@unique([userId, reportId])
+}
+
+model TrafficData {
+  id        String   @id @default(cuid())
+  lat       Float
+  lng       Float
+  speed     Float
+  delay     Int
+  level     Severity
+  source    DataSource
+  timestamp DateTime @default(now())
+  
+  @@index([lat, lng])
+  @@index([timestamp])
+}
+
+model PredictionLog {
+  id            String   @id @default(cuid())
+  lat           Float
+  lng           Float
+  probability   Float
+  confidence    Float
+  predictedLevel Severity
+  modelVersion  String
+  timestamp     DateTime @default(now())
+  
+  @@index([lat, lng])
+  @@index([timestamp])
+}
+
+enum ReportType {
+  accident
+  construction
+  congestion
+  road_closure
+  weather
+  event
+  other
+}
+
+enum Severity {
+  low
+  moderate
+  high
+  severe
+}
+
+enum VoteType {
+  upvote
+  downvote
+}
+
+enum DataSource {
+  user
+  sensor
+  prediction
+} 

@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-vscode.vscode-typescript-tslint-plugin",
+    "Prisma.prisma",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.black-formatter",
+    "ms-azuretools.vscode-docker",
+    "GitHub.copilot",
+    "eamodio.gitlens",
+    "msjsdiag.vscode-react-native",
+    "dsznajder.es7-react-js-snippets"
+  ]
+}
